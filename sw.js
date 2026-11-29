@@ -27,3 +27,12 @@ self.addEventListener('fetch',e=>{
     }
   })());
 });
+/* الضغط على إشعار الأذان يعيد التطبيق إلى الواجهة أو يفتحه */
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  e.waitUntil((async()=>{
+    const cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    for(const c of cs){if('focus' in c){try{await c.focus();return}catch(x){}}}
+    if(self.clients.openWindow)await self.clients.openWindow('./');
+  })());
+});
